@@ -8,7 +8,7 @@ lastSynced: ""
 
 ## Description
 
-This stage derives business events from Real User Monitoring data. Teams either use the RUM JavaScript API / mobile SDK to emit business events directly, or extract them from existing user events and user sessions via OpenPipeline. This connects frontend user behavior (cart adds, conversions, sign-ups) to business outcomes.
+This stage extracts business events from Real User Monitoring data — user actions, user events, and user sessions land in the RUM pipeline. Teams add a Business Event processor matching on application, action, and user attributes to convert frontend interactions (cart adds, conversions, sign-ups) into `bizevents`, connecting user behavior to business outcomes without changing application code.
 
 ## Tags
 
@@ -16,7 +16,7 @@ SETUP
 
 ## Stage Outcome
 
-Frontend interactions become measurable business events tied to real users. Organizations correlate digital experience with revenue and conversion, enabling conversion funnels and end-to-end business flows that start in the browser or mobile app.
+Frontend interactions become measurable business events tied to real users, leveraging existing RUM data. Organizations correlate digital experience with revenue and conversion, enabling conversion funnels and end-to-end business flows that start in the browser or mobile app.
 
 ## Stage Outcome Level
 
@@ -24,32 +24,32 @@ Foundational
 
 ## Tasks
 
-1. **Choose the source** — RUM JS API (`dtrum.sendBusinessEvent`), OneAgent for Mobile/OpenKit, or OpenPipeline extraction from user events/sessions.
-2. **Instrument or extract** — add API calls for new events, or add a Business Event processor on the User Events/User Sessions pipeline.
+1. **Find relevant user events** — `fetch dt.rum.user_events | filter matchesValue(application, "...") and matchesValue(action.name, "checkout")` to find target actions and key fields.
+2. **Add extraction** — Settings → OpenPipeline → User Events/User Sessions, add a Business Event processor with matching condition, `event.type`, `event.provider`, field extraction.
 3. **Verify routing** — confirm Dynamic routing and Distribution > 0%.
 4. **Validate** — `fetch bizevents | filter event.provider == "<rum-provider>"` and confirm user/session attributes.
-5. **Enrich** — apply DPL in the Business Events pipeline for naming and types.
+5. **Enrich** — DPL processor on Business Events pipeline for naming and types.
 
 ## Effort & Timeline
 
-**Effort:** 1–2 days | **Timeline:** 3–7 days
+**Effort:** 0.5–1 day | **Timeline:** 2–5 days
 
-**Rationale:** Pipeline extraction is fast; JS/SDK instrumentation requires dev coordination and release cycles, increasing timeline.
+**Rationale:** Matching on application/action is straightforward; multiple actions and attribute variance across web/mobile add iteration.
 
 ## Participating Stakeholders
 
-**Platform/Observability Team**: Pipeline and validation
-**Frontend/Mobile Devs**: API instrumentation
+**Platform/Observability Team**: Pipeline configuration
+**Frontend/Mobile Owners**: Confirm action semantics
 
 ## Prerequisites
 
--   RUM enabled for the web/mobile app.
--   For API approach: access to frontend release process.
+-   RUM enabled for the web/mobile app with user events/sessions in Grail.
+-   Sample application/action identifiers.
 -   OpenPipeline edit permissions.
 
 ## End state
 
-RUM business events flow into Grail with user/session context, ready for conversion analysis and business flows.
+RUM-derived business events flow with user/session context; matching is precise; events validated and enriched, ready for conversion analysis and business flows.
 
 ## Acceptance / KPIs
 
@@ -58,7 +58,7 @@ RUM business events flow into Grail with user/session context, ready for convers
 
 ## Risk consideration
 
-**Release dependency**: JS/SDK changes need deploys. *Mitigation*: prefer OpenPipeline extraction where data already exists.
+**Broad application match**: Over-broad filters create noise. *Mitigation*: combine application + action conditions, validate first.
 
 ## Official Doc Links
 

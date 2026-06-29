@@ -8,7 +8,7 @@ lastSynced: ""
 
 ## Description
 
-This stage ingests business events directly from external systems via the Business Events REST endpoint. Source systems POST JSON to `/api/v2/bizevents/ingest` (Cloud Classic) or `/platform/classic/environment-api/v2/bizevents/ingest`, with CloudEvents fields, enabling any application or platform to send business data straight into Grail.
+This stage ingests business events directly from external systems via the Business Events REST endpoint. Source systems POST JSON to `/api/v2/bizevents/ingest` (Cloud Classic) or `/platform/classic/environment-api/v2/bizevents/ingest`, with CloudEvents fields, enabling any application or platform to send business data straight into Grail. As a second option, applications can emit events programmatically through the Dynatrace SDK `businessEventsClient.ingest()` (`@dynatrace-sdk/client-classic-environment-v2`), or frontends via the RUM JS API (`dtrum.sendBusinessEvent`) / OneAgent for Mobile, when the data does not yet exist in any pipeline.
 
 ## Tags
 
@@ -24,11 +24,12 @@ Foundational
 
 ## Tasks
 
-1. **Create an ingest token** — generate an access token with `bizevents.ingest` scope.
-2. **Build the payload** — JSON with `event.type`, `event.provider`, timestamp, and business fields (CloudEvents-compatible).
+1. **Create an ingest token** — generate an access token with `storage:events:write` (or `openpipeline:bizevents:ingest`) scope.
+2. **Build the payload** — JSON with `event.type`, `event.provider`, timestamp, and business fields (CloudEvents-compatible); keep each request under 5 MiB.
 3. **POST to the endpoint** — send with `Content-Type: application/cloudevent+json` or `application/json`.
-4. **Validate** — `fetch bizevents | filter event.provider == "<api-provider>"`.
-5. **Harden** — rotate tokens, batch where possible, handle backpressure and retries.
+4. **Or emit via SDK** — for new events not in any pipeline, use the Dynatrace SDK `businessEventsClient.ingest()`, the RUM JS API (`dtrum.sendBusinessEvent`), or OneAgent for Mobile.
+5. **Validate** — `fetch bizevents | filter event.provider == "<api-provider>"`.
+6. **Harden** — rotate tokens, batch where possible, handle backpressure and retries.
 
 ## Effort & Timeline
 
@@ -40,6 +41,7 @@ Foundational
 
 **Platform/Observability Team**: Tokens, validation, governance
 **Integration Devs**: Implement the producer
+**Frontend/Mobile Devs**: Implement SDK instrumentation for new events
 
 ## Prerequisites
 
@@ -54,7 +56,7 @@ External systems reliably POST business events; tokens scoped and rotated; paylo
 ## Acceptance / KPIs
 
 **Delivery success**: 2xx rate near 100%
-**Schema conformance**: Required fields present
+**Schema conformance**: Required fields present; payloads under 5 MiB
 
 ## Risk consideration
 
