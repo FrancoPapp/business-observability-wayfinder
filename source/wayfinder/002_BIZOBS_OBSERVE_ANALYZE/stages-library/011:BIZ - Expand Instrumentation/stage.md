@@ -24,11 +24,11 @@ Advanced
 
 ## Tasks
 
-1. **Prioritize gaps** — identify high-value processes not yet covered.
-2. **Replicate patterns** — reuse capture/pipeline templates for new sources.
-3. **Standardize naming** — enforce `event.type`/`event.provider` conventions.
-4. **Validate each addition** — confirm data quality per new source.
-5. **Track coverage** — maintain an inventory of instrumented journeys.
+1. **Prioritize gaps** — rank high-value processes not yet covered by revenue/risk; agree pilot-to-scale order.
+2. **Replicate patterns** — reuse proven capture method (OneAgent BizEvents, logs, RUM, spans, API/SDK) and clone OpenPipeline templates for new sources.
+3. **Standardize naming** — enforce `event.provider`/`event.type` conventions and required fields so journeys stay queryable together.
+4. **Validate each addition** — run the 007 explore checks on every new source before sign-off.
+5. **Track coverage** — keep an inventory of instrumented journeys, owners, and capture method.
 
 ## Effort & Timeline
 
@@ -62,6 +62,8 @@ Coverage expands across processes with consistent conventions and validated data
 ## Official Doc Links
 
 [https://docs.dynatrace.com/docs/observe/business-observability/bo-events-capturing](https://docs.dynatrace.com/docs/observe/business-observability/bo-events-capturing)
+
+[https://docs.dynatrace.com/docs/observe/business-observability/bo-event-processing](https://docs.dynatrace.com/docs/observe/business-observability/bo-event-processing)
 
 ## Best Practices Links
 

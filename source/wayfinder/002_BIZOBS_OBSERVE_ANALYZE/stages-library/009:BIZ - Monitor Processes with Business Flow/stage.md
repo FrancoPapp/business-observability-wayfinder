@@ -24,11 +24,11 @@ Enhanced
 
 ## Tasks
 
-1. **Define the process** — list ordered steps and their event types.
-2. **Configure the flow** — map each step to a business event and correlation key.
-3. **Validate steps** — confirm each step shows data with no gaps.
-4. **Review KPIs** — errors, avg. duration, revenue, conversions/fulfillments.
-5. **Identify drop-off** — analyze step-to-step conversion.
+1. **Define the process** — list ordered steps and the `event.type` that marks each; pick the shared correlation ID (e.g. `order_id`).
+2. **Create the flow** — open the Business Flow app, add a configuration, define steps and their match conditions and correlation key.
+3. **Validate steps** — confirm each step shows transit/dropped counts; use the right-panel filters to trace a single correlation ID end to end.
+4. **Review KPIs** — read conversion, drop-off, average duration, errors/business exceptions, and revenue per step in the dashboard.
+5. **Set anomaly alerts** — select a top KPI, view it over time, and create anomaly-detection alerts; use Problem mode to link IT problems to the affected step.
 
 ## Effort & Timeline
 
@@ -61,7 +61,11 @@ A working Business Flow shows conversion, drop-off, duration, and revenue per st
 
 ## Official Doc Links
 
-[https://docs.dynatrace.com/docs/observe/business-observability/bo-business-flow](https://docs.dynatrace.com/docs/observe/business-observability/bo-business-flow)
+[https://docs.dynatrace.com/docs/observe/business-observability/business-flow](https://docs.dynatrace.com/docs/observe/business-observability/business-flow)
+
+[https://docs.dynatrace.com/docs/observe/business-observability/business-flow/set-up-business-flow](https://docs.dynatrace.com/docs/observe/business-observability/business-flow/set-up-business-flow)
+
+[https://docs.dynatrace.com/docs/observe/business-observability/business-flow/reported-kpis](https://docs.dynatrace.com/docs/observe/business-observability/business-flow/reported-kpis)
 
 ## Best Practices Links
 

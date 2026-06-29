@@ -24,11 +24,11 @@ Enhanced
 
 ## Tasks
 
-1. **Define audience KPIs** — pick metrics that matter to viewers.
-2. **Build tiles** — DQL on bizevents/metrics with appropriate charts.
-3. **Add variables** — filters for region/product/time.
-4. **Validate** — confirm numbers match source data.
-5. **Share & iterate** — distribute and refine with stakeholders.
+1. **Define audience KPIs** — pick the revenue, conversion, and process metrics that matter to each viewer group.
+2. **Build tiles** — add DQL tiles on metrics first (cheap, fast) and `bizevents` only when raw detail is needed; choose single-value, line, or categorical charts.
+3. **Add variables** — define filters for region/product/time so one dashboard serves many cuts.
+4. **Validate** — confirm tile numbers match Notebook source queries.
+5. **Share & iterate** — distribute, gather feedback, and use Open with to hand tiles to Notebooks for deeper analysis.
 
 ## Effort & Timeline
 
@@ -61,7 +61,9 @@ Live business dashboards with validated tiles and filters, adopted by stakeholde
 
 ## Official Doc Links
 
-[https://docs.dynatrace.com/docs/analyze-explore-automate/dashboards-classic/dashboards](https://docs.dynatrace.com/docs/analyze-explore-automate/dashboards-classic/dashboards)
+[https://docs.dynatrace.com/docs/analyze-explore-automate/dashboards-and-notebooks/dashboards-new](https://docs.dynatrace.com/docs/analyze-explore-automate/dashboards-and-notebooks/dashboards-new)
+
+[https://docs.dynatrace.com/docs/observe/business-observability/bo-analysis](https://docs.dynatrace.com/docs/observe/business-observability/bo-analysis)
 
 ## Best Practices Links
 

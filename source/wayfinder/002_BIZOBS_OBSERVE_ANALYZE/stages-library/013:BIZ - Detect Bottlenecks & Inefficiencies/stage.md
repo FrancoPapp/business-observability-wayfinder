@@ -24,11 +24,11 @@ Advanced
 
 ## Tasks
 
-1. **Measure step conversion** — find largest drop-offs in the flow.
-2. **Profile durations** — locate slow steps via percentiles.
-3. **Quantify leakage** — estimate lost revenue/conversions.
-4. **Correlate causes** — link to errors, services, or regions.
-5. **Prioritize** — rank fixes by business impact.
+1. **Measure step conversion** — read transit/dropped per step in Business Flow to find the largest drop-offs.
+2. **Profile durations** — locate slow steps via percentiles, e.g. `summarize p90=percentile(duration,90), by:{step}`.
+3. **Quantify leakage** — estimate lost value, e.g. `sum(amount*price)` on dropped vs. completed paths.
+4. **Correlate causes** — use Problem mode to link drop-offs to errors, services, or regions.
+5. **Prioritize** — rank fixes by quantified business impact and feed into anomaly detection/automation.
 
 ## Effort & Timeline
 
@@ -61,7 +61,9 @@ Bottlenecks and leakage quantified and ranked, feeding automation and anomaly de
 
 ## Official Doc Links
 
-[https://docs.dynatrace.com/docs/observe/business-observability/bo-business-flow](https://docs.dynatrace.com/docs/observe/business-observability/bo-business-flow)
+[https://docs.dynatrace.com/docs/observe/business-observability/business-flow](https://docs.dynatrace.com/docs/observe/business-observability/business-flow)
+
+[https://docs.dynatrace.com/docs/observe/business-observability/business-flow/reported-kpis](https://docs.dynatrace.com/docs/observe/business-observability/business-flow/reported-kpis)
 
 ## Best Practices Links
 

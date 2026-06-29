@@ -24,11 +24,11 @@ Enhanced
 
 ## Tasks
 
-1. **Tighten matching** — narrow over-broad conditions to exclude noise.
-2. **Fix DPL/fields** — correct parsing and naming for downstream consistency.
-3. **Resolve duplicates** — disable redundant sensors/rules.
-4. **Verify routing** — ensure events reach intended pipeline (Distribution > 0%).
-5. **Right-size retention** — set buckets to balance cost and need.
+1. **Tighten matching** — narrow over-broad pipeline conditions (service + endpoint, exact `matchesPhrase`) to exclude noise.
+2. **Fix DPL/fields** — correct parsing, names, and types in the DPL processor; validate with DPL Architect.
+3. **Resolve duplicates** — disable redundant sensors/rules so the same event isn't extracted twice across pipelines.
+4. **Verify routing** — confirm dynamic routing sends events to the right pipeline (Distribution > 0%) via `dt.openpipeline.pipelines`.
+5. **Right-size retention & metrics** — set bucket retention and add/trim metric extraction to balance cost vs. need.
 
 ## Effort & Timeline
 
@@ -61,7 +61,9 @@ Tuned configuration with precise extraction, correct routing, no duplicates, and
 
 ## Official Doc Links
 
-[https://docs.dynatrace.com/docs/observe/business-observability/bo-events-capturing](https://docs.dynatrace.com/docs/observe/business-observability/bo-events-capturing)
+[https://docs.dynatrace.com/docs/observe/business-observability/bo-event-processing](https://docs.dynatrace.com/docs/observe/business-observability/bo-event-processing)
+
+[https://docs.dynatrace.com/docs/platform/openpipeline](https://docs.dynatrace.com/docs/platform/openpipeline)
 
 ## Best Practices Links
 
