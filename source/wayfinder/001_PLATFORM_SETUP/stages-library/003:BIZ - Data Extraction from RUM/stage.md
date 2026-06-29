@@ -62,7 +62,7 @@ RUM-derived business events flow with user/session context; matching is precise;
 
 ## Official Doc Links
 
-[https://docs.dynatrace.com/docs/observe/business-observability/bo-events-capturing/web-and-mobile-rum](https://docs.dynatrace.com/docs/observe/business-observability/bo-events-capturing/web-and-mobile-rum)
+[https://docs.dynatrace.com/docs/observe/business-observability/bo-events-capturing/bo-events-capturing-logs-and-spans](https://docs.dynatrace.com/docs/observe/business-observability/bo-events-capturing/bo-events-capturing-logs-and-spans)
 
 ## Best Practices Links
 

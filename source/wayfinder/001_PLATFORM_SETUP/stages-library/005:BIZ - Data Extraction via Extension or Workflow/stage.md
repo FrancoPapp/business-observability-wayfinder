@@ -8,7 +8,7 @@ lastSynced: ""
 
 ## Description
 
-This stage generates business events from automation and integrations. Workflows use the "Ingest business event" action to emit events from scheduled or triggered tasks, while extensions pull data from external systems (databases, ERPs, APIs) on a schedule and route it into Grail as business events.
+This stage generates business events from automation and integrations for data at rest or in external systems. A SQL data source extension queries databases on a schedule via a JDBC connector and routes results into Grail, while Workflows use the "Ingest business event" action to emit events from JSON (e.g. a prior API step) or a DQL query on schedule or trigger. This closes coverage for business data OneAgent can't reach — databases, ERPs, third-party APIs.
 
 ## Tags
 
@@ -24,11 +24,11 @@ Enhanced
 
 ## Tasks
 
-1. **Pick the mechanism** — Workflow action for event-driven/scheduled emission, extension for polling external sources.
-2. **Build the Workflow** — add an "Ingest business event" action with JSON payload (`event.type`, `event.provider`, fields); trigger on schedule or event.
-3. **Or configure an extension** — define the external endpoint, polling, and mapping to bizevents.
+1. **Pick the mechanism** — SQL extension for polling databases at rest; Workflow action for event-driven/scheduled emission.
+2. **Build the SQL extension** — declare a `jdbc` connector and `SELECT` queries (read-only DB user), set `interval`/`schedule`, map columns to dimensions/metrics, upload the JDBC driver to the ActiveGate.
+3. **Or build the Workflow** — add an "Ingest business event" action sourced from JSON or DQL; set default `event.provider`, `event.type`, `event.category`; chain after an HTTP/Execute-DQL step using `{{ result("step") | to_json }}`.
 4. **Validate** — `fetch bizevents | filter event.provider == "<workflow/extension>"`.
-5. **Operationalize** — set retries, error handling, and monitoring on the automation.
+5. **Operationalize** — set retries, error handling, monitoring; grant `storage:events:write` to the workflow actor.
 
 ## Effort & Timeline
 
@@ -43,8 +43,8 @@ Enhanced
 
 ## Prerequisites
 
--   Workflows access or extension framework knowledge.
--   Credentials/connectivity to external sources.
+-   Workflows access (`storage:events:write`) or extension framework knowledge.
+-   Read-only DB user and JDBC driver on the ActiveGate; or API connectivity for workflows.
 -   Defined event schema.
 
 ## End state
@@ -63,6 +63,10 @@ Automated jobs emit validated business events on schedule; failures are handled 
 ## Official Doc Links
 
 [https://docs.dynatrace.com/docs/observe/business-observability/bo-events-capturing/bo-events-capturing-workflows-overview](https://docs.dynatrace.com/docs/observe/business-observability/bo-events-capturing/bo-events-capturing-workflows-overview)
+
+[https://docs.dynatrace.com/docs/ingest-from/extensions/develop-your-extensions/data-sources/sql/sql-reference](https://docs.dynatrace.com/docs/ingest-from/extensions/develop-your-extensions/data-sources/sql/sql-reference)
+
+[https://www.dynatrace.com/news/blog/extend-business-observability-extract-business-events-from-online-databases-1/](https://www.dynatrace.com/news/blog/extend-business-observability-extract-business-events-from-online-databases-1/)
 
 ## Best Practices Links
 
